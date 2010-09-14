@@ -3,3 +3,4 @@ Welcome to the netevent wiki!
 [[Read Mode]]
 [[Write Mode]]
 [[Showevents Mode]]
+[[Share devices over the net]]
