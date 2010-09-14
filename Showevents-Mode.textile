@@ -1,4 +1,4 @@
-In showevents-mode (@netevent -showevents <event-device>@) the specified event device is opened and all following events will be printed in a human readable form. This is useful to find out event information to create a hotkey.
+In showevents-mode (@netevent -showevents <count> <event-device>@) the specified event device is opened and the given amount of following events (or infinite if count is zero) will be printed in a human readable form. This is useful to find out event information to create a hotkey.
 By default, the device is being grabbed, unless the @-nograb@ option is added. In this case, no other process will recieve events from this device. This is useful if you want to find out event-types to [[Share devices over the net]], or if you simply want to create device-specific hotkeys.
 
 h2. Options for showevents mode:
