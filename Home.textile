@@ -1,1 +1,3 @@
 Welcome to the netevent wiki!
+
+[[Read Mode]]
