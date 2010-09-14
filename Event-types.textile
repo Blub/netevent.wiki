@@ -4,7 +4,7 @@ The following types are currently recognized by name:
 
 |_. type |_. code |_. value |_. notes |
 | EV_SYN | 0 | 0 | Synchronize events |
-| EV_KEY | Keycode | 0 = pressed, 1 = released | A key was pressed or released on a keyboard device, or a button on a mouse |
+| EV_KEY | Keycode | 1 = pressed, 0 = released | A key was pressed or released on a keyboard device, or a button on a mouse |
 | EV_REL | axis | amount | A relative motion event along an exis by a certain amount |
 | EV_ABS | axis | amount | An absolute motion event to a point along an axis |
 | EV_MSC | unknown | unknown | A miscellanous device event. |
