@@ -18,15 +18,15 @@ Note that I am using netcat6, which assumes tcp unless otherwise specified, ther
 killall netevent
 ssh <inputless machine hostname or ip> /usr/local/bin/remote_input_slave_setup &
 sleep 1
-/home/<user>/.git/netevent/netevent -toggler "/home/<user>/.netevent_mouse" -read /dev/input/by-id/usb-Logitech_Optical_USB_Mouse-event-mouse | nc <inputless machine ip> 1955 &
+/home/<user>/.git/netevent/netevent -toggler "/run/.netevent_mouse" -read /dev/input/by-id/usb-Logitech_Optical_USB_Mouse-event-mouse | nc <inputless machine ip> 1955 &
 sleep 0.3
-/home/<user>/.git/netevent/netevent -toggler "/home/<user>/.netevent_kbd" -hotkey EV_KEY:<your hotkey choice> "@toggle" -ontoggle "echo \$GRAB > /home/<user>/.netevent_mouse" -read /dev/input/by-id/usb-Logitech_USB_Keyboard-event-kbd | nc <inputless machine ip> 1956 &
+/home/<user>/.git/netevent/netevent -toggler "/run/.netevent_kbd" -hotkey EV_KEY:<your hotkey choice> "@toggle" -ontoggle "echo \$GRAB > /run/.netevent_mouse" -read /dev/input/by-id/usb-Logitech_USB_Keyboard-event-kbd | nc <inputless machine ip> 1956 &
 sleep 0.3
-echo 0>/home/<user>/.netevent_mouse
-echo 0>/home/<user>/.netevent_kbd
+echo 0>/run/.netevent_mouse
+echo 0>/run/.netevent_kbd
 ```
 Obviously you will have to change the device references to match your setup.  I do recommend that you use /dev/input/by-id/<whatever> rather than /dev/input/eventxx because your machine can arbitrarily assign those event numbers, by-id is failsafe. 
-
+On most distros /run is a tmpfs, so it's a good place for the toggler fifo.  Be aware though to use that directory the netevent executable itself must be owned by root.
 This requires root ssh access to the inputless machine, which is considered insecure, so you may wish to research how to do that safely (forced-commands-only, search for allowed_commands.sh)
 Finally I added this line to my /etc/local.d/my.start file, this is distro dependent so you may need to get creative with how to accomplish this on your distro (mine is Funtoo):
 ```
