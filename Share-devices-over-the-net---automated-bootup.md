@@ -26,7 +26,9 @@ echo 0>/run/.netevent_mouse
 echo 0>/run/.netevent_kbd
 ```
 Obviously you will have to change the device references to match your setup.  I do recommend that you use /dev/input/by-id/<whatever> rather than /dev/input/eventxx because your machine can arbitrarily assign those event numbers, by-id is failsafe. 
+
 On most distros /run is a tmpfs, so it's a good place for the toggler fifo.  Be aware though to use that directory the netevent executable itself must be owned by root.
+
 This requires root ssh access to the inputless machine, which is considered insecure, so you may wish to research how to do that safely (forced-commands-only, search for allowed_commands.sh)
 Finally I added this line to my /etc/local.d/my.start file, this is distro dependent so you may need to get creative with how to accomplish this on your distro (mine is Funtoo):
 ```
