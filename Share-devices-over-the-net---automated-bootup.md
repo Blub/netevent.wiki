@@ -36,4 +36,28 @@ Finally I added this line to my /etc/local.d/my.start file, this is distro depen
 ```
 That's it, now on startup everything's going with no effort.  On the rare occasion that I need to restart the inputless machine I simply run /usr/local/bin/remote_input_master_setup on the input equipped machine after the server has booted.
 
+After using netevent for a while, I found it would be handy to have a visual indicator as to state.  One of netevents great features is that it works in console as well as X and I access my remote machine in both daily.  But the input equipped machine is virtually always in X.  So xset can be used to set keyboard leds as an indicator.  Here's how to do that easily.  Change this line:
+```
+/usr/local/bin/netevent -toggler "/run/.netevent_kbd" -hotkey EV_KEY:119:1 "@toggle" -ontoggle "echo \$GRAB > /run/.netevent_mouse" -read /dev/input/by-id/usb-Logitech_USB_Keyboard-event-kbd | nc 192.168.1.132 1956 &
+```
+To this:
+```
+/usr/local/bin/netevent -toggler "/run/.netevent_kbd" -hotkey EV_KEY:119:1 "@toggle" -ontoggle "echo \$GRAB > /run/.netevent_mouse;/usr/local/bin/toggle_scrolllock" -read /dev/input/by-id/usb-Logitech_USB_Keyboard-event-kbd | nc 192.168.1.132 1956 &
+```
+Create /usr/local/bin/toggle_scrolllock:
+```
+#!/bin/bash
+
+if [[ $(cat /run/.netevent_mouse) > 0 ]]; then
+	xset led named "Scroll Lock"
+else
+	xset -led named "Scroll Lock"
+fi
+```
+Make it executable:
+```
+chmod 744 /usr/local/bin/toggle_scrolllock
+```
+Now the scroll lock led will tell you on which machine the keyboard/mouse is active.
+
 Good luck!
