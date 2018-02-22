@@ -42,7 +42,7 @@ After using netevent for a while, I found it would be handy to have a visual ind
 ```
 To this:
 ```
-/home/<user>/.git/netevent/netevent -toggler "/run/.netevent_kbd" -hotkey EV_KEY:<your hotkey choice> "@toggle" -ontoggle "echo \$GRAB > /run/.netevent_mouse;/usr/local/bin/toggle_scrolllock" -read /dev/input/by-id/usb-Logitech_USB_Keyboard-event-kbd | nc <inputless machine ip> 1956 &
+/home/<user>/.git/netevent/netevent -toggler "/run/.netevent_kbd" -hotkey EV_KEY:<your hotkey choice> "@toggle" -ontoggle "echo \$GRAB > /run/.netevent_mouse;su <unprivileged user> -c '/usr/local/bin/toggle_scrolllock'" -read /dev/input/by-id/usb-Logitech_USB_Keyboard-event-kbd | nc <inputless machine ip> 1956 &
 ```
 Create /usr/local/bin/toggle_scrolllock:
 ```
@@ -54,9 +54,10 @@ else
 	xset -led named "Scroll Lock"
 fi
 ```
-Make it executable:
+Make it executable and owned by unprivileged user:
 ```
 chmod 744 /usr/local/bin/toggle_scrolllock
+chown <unprivileged user>: /usr/local/bin/toggle_scrolllock
 ```
 Now the scroll lock led will tell you on which machine the keyboard/mouse is active.
 
