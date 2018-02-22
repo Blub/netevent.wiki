@@ -38,11 +38,11 @@ That's it, now on startup everything's going with no effort.  On the rare occasi
 
 After using netevent for a while, I found it would be handy to have a visual indicator as to state.  One of netevents great features is that it works in console as well as X and I access my remote machine in both daily.  But the input equipped machine is virtually always in X.  So xset can be used to set keyboard leds as an indicator.  Here's how to do that easily.  Change this line:
 ```
-/usr/local/bin/netevent -toggler "/run/.netevent_kbd" -hotkey EV_KEY:119:1 "@toggle" -ontoggle "echo \$GRAB > /run/.netevent_mouse" -read /dev/input/by-id/usb-Logitech_USB_Keyboard-event-kbd | nc 192.168.1.132 1956 &
+/home/<user>/.git/netevent/netevent -toggler "/run/.netevent_kbd" -hotkey EV_KEY:<your hotkey choice> "@toggle" -ontoggle "echo \$GRAB > /run/.netevent_mouse" -read /dev/input/by-id/usb-Logitech_USB_Keyboard-event-kbd | nc <inputless machine ip> 1956 &
 ```
 To this:
 ```
-/usr/local/bin/netevent -toggler "/run/.netevent_kbd" -hotkey EV_KEY:119:1 "@toggle" -ontoggle "echo \$GRAB > /run/.netevent_mouse;/usr/local/bin/toggle_scrolllock" -read /dev/input/by-id/usb-Logitech_USB_Keyboard-event-kbd | nc 192.168.1.132 1956 &
+/home/<user>/.git/netevent/netevent -toggler "/run/.netevent_kbd" -hotkey EV_KEY:<your hotkey choice> "@toggle" -ontoggle "echo \$GRAB > /run/.netevent_mouse;/usr/local/bin/toggle_scrolllock" -read /dev/input/by-id/usb-Logitech_USB_Keyboard-event-kbd | nc <inputless machine ip> 1956 &
 ```
 Create /usr/local/bin/toggle_scrolllock:
 ```
